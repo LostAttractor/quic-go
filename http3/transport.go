@@ -18,7 +18,7 @@ import (
 
 	"golang.org/x/net/http/httpguts"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 )
 
 // Settings are HTTP/3 settings that apply to the underlying connection.

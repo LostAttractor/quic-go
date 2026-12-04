@@ -11,8 +11,8 @@ unread trailer frame remains before reporting EOF. The method follows the same
 single-reader ownership rule as `Read`; it does not change deadlines or wait
 for peer input.
 
-The dae MITM adapter uses this contract to preserve `Content-Length: 0` for
+The Kaguya MITM adapter uses this contract to preserve `Content-Length: 0` for
 confirmed empty requests and to forward open requests without waiting for FIN.
-Framing policy belongs to dae, outside this library. The receive-stream tests
+Framing policy belongs to Kaguya, outside this library. The receive-stream tests
 cover open streams, data gaps, delayed FIN, buffered data, cancellation, and
-single completion notification; dae's integration tests cover HTTP/3 forwarding.
+single completion notification; Kaguya's integration tests cover HTTP/3 forwarding.

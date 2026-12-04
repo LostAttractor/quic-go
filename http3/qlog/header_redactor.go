@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 )
 
 // RedactHeaders wraps a QUIC connection tracer to redact HTTP/3 header and trailer field values.

@@ -4,9 +4,9 @@ import (
 	"math"
 	"time"
 
-	congestionExt "github.com/daeuniverse/quic-go/congestion"
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	congestionExt "github.com/LostAttractor/quic-go/congestion"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 const maxBurstSizePackets = 10

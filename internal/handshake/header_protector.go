@@ -9,7 +9,7 @@ import (
 
 	"golang.org/x/crypto/chacha20"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 type headerProtector interface {

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 
 	"github.com/stretchr/testify/require"
 )

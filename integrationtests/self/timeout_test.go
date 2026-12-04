@@ -14,11 +14,11 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/qlog"
-	"github.com/daeuniverse/quic-go/qlogwriter"
-	"github.com/daeuniverse/quic-go/testutils/simnet"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/qlog"
+	"github.com/LostAttractor/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/testutils/simnet"
 
 	"github.com/stretchr/testify/require"
 )
@@ -216,7 +216,7 @@ func TestKeepAlive(t *testing.T) {
 		requireIdleTimeoutError(t, err)
 
 		// can't rely on the server connection closing, since we impose a minimum idle timeout of 5s,
-		// see https://github.com/daeuniverse/quic-go/issues/4751
+		// see https://github.com/LostAttractor/quic-go/issues/4751
 		serverConn.CloseWithError(0, "")
 	})
 }

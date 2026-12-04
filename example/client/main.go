@@ -11,10 +11,10 @@ import (
 	"os"
 	"sync"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3"
-	"github.com/daeuniverse/quic-go/internal/testdata"
-	"github.com/daeuniverse/quic-go/qlog"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3"
+	"github.com/LostAttractor/quic-go/internal/testdata"
+	"github.com/LostAttractor/quic-go/qlog"
 )
 
 func main() {

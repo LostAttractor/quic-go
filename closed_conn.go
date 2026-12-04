@@ -5,7 +5,7 @@ import (
 	"net"
 	"sync/atomic"
 
-	"github.com/daeuniverse/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/utils"
 )
 
 // A closedLocalConn is a connection that we closed locally.

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 )
 
 // Error is returned, possibly wrapped, by [Stream] and [RequestStream] operations,

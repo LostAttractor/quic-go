@@ -10,9 +10,9 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/testutils/simnet"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/testutils/simnet"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

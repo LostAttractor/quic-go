@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/daeuniverse/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/utils"
 )
 
 const (

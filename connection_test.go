@@ -15,18 +15,18 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/ackhandler"
-	"github.com/daeuniverse/quic-go/internal/handshake"
-	"github.com/daeuniverse/quic-go/internal/mocks"
-	mockackhandler "github.com/daeuniverse/quic-go/internal/mocks/ackhandler"
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/qerr"
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/internal/wire"
-	"github.com/daeuniverse/quic-go/qlog"
-	"github.com/daeuniverse/quic-go/qlogwriter"
-	"github.com/daeuniverse/quic-go/testutils/events"
+	"github.com/LostAttractor/quic-go/internal/ackhandler"
+	"github.com/LostAttractor/quic-go/internal/handshake"
+	"github.com/LostAttractor/quic-go/internal/mocks"
+	mockackhandler "github.com/LostAttractor/quic-go/internal/mocks/ackhandler"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/qerr"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/qlog"
+	"github.com/LostAttractor/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/testutils/events"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -2146,7 +2146,7 @@ func TestConnectionPacketPacing(t *testing.T) {
 }
 
 // When the send queue blocks, we need to reset the pacing timer, otherwise the run loop might busy-loop.
-// See https://github.com/daeuniverse/quic-go/pull/4943 for more details.
+// See https://github.com/LostAttractor/quic-go/pull/4943 for more details.
 func TestConnectionPacingAndSendQueue(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		mockCtrl := gomock.NewController(t)

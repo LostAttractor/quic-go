@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 )
 
 const NextProto = "hq-interop"

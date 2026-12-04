@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	quicproxy "github.com/daeuniverse/quic-go/integrationtests/tools/proxy"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/wire"
-	"github.com/daeuniverse/quic-go/testutils"
+	"github.com/LostAttractor/quic-go"
+	quicproxy "github.com/LostAttractor/quic-go/integrationtests/tools/proxy"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/testutils"
 
 	"github.com/stretchr/testify/require"
 )

@@ -3,7 +3,7 @@ package wire
 import (
 	"sync"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 var pool sync.Pool

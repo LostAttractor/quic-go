@@ -4,8 +4,8 @@ import (
 	"encoding/hex"
 	"unicode/utf8"
 
-	"github.com/daeuniverse/quic-go/internal/wire"
-	"github.com/daeuniverse/quic-go/qlogwriter/jsontext"
+	"github.com/LostAttractor/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/qlogwriter/jsontext"
 )
 
 type Frame struct {

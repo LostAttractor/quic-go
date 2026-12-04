@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/quicvarint"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/quicvarint"
 )
 
 // ErrInvalidReservedBits is returned when the reserved bits are incorrect.

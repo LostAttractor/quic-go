@@ -3,7 +3,7 @@ package wire
 import (
 	"testing"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 
 	"github.com/stretchr/testify/require"
 )

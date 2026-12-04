@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/qlog"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/qlog"
 
 	"github.com/stretchr/testify/require"
 )

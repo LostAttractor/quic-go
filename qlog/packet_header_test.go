@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/qlogwriter/jsontext"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/qlogwriter/jsontext"
 
 	"github.com/stretchr/testify/require"
 )

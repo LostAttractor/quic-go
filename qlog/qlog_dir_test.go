@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 	"github.com/stretchr/testify/require"
 )
 

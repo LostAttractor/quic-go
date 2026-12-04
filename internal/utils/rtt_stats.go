@@ -4,7 +4,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 const (

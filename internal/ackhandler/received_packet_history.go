@@ -4,7 +4,7 @@ import (
 	"iter"
 	"slices"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 // interval is an interval from one PacketNumber to the other

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3/qlog"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3/qlog"
 	"github.com/quic-go/qpack"
 	"golang.org/x/net/http/httpguts"
 )

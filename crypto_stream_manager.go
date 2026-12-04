@@ -3,8 +3,8 @@ package quic
 import (
 	"fmt"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/wire"
 )
 
 type cryptoStreamManager struct {

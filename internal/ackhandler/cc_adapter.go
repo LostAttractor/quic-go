@@ -3,11 +3,11 @@ package ackhandler
 import (
 	"time"
 
-	"github.com/daeuniverse/quic-go/congestion"
-	cgInternal "github.com/daeuniverse/quic-go/internal/congestion"
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/congestion"
+	cgInternal "github.com/LostAttractor/quic-go/internal/congestion"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/utils"
 )
 
 var (

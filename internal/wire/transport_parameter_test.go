@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/qerr"
-	"github.com/daeuniverse/quic-go/quicvarint"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/qerr"
+	"github.com/LostAttractor/quic-go/quicvarint"
 
 	ossfuzzseeds "github.com/quic-go/go-ossfuzz-seeds"
 

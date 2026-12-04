@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 )
 
 // EventSchema is the qlog event schema for QUIC

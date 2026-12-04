@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/qtls"
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/qtls"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/wire"
 
 	ossfuzzseeds "github.com/quic-go/go-ossfuzz-seeds"
 )

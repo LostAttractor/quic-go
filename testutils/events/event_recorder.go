@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 )
 
 // Event is a recorded event with the event time.

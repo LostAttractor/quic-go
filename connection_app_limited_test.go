@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/ackhandler"
-	mockackhandler "github.com/daeuniverse/quic-go/internal/mocks/ackhandler"
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/ackhandler"
+	mockackhandler "github.com/LostAttractor/quic-go/internal/mocks/ackhandler"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 	"go.uber.org/mock/gomock"
 )
 

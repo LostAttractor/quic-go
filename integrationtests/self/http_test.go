@@ -23,11 +23,11 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3"
-	"github.com/daeuniverse/quic-go/http3/qlog"
-	quicproxy "github.com/daeuniverse/quic-go/integrationtests/tools/proxy"
-	"github.com/daeuniverse/quic-go/testutils/events"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3"
+	"github.com/LostAttractor/quic-go/http3/qlog"
+	quicproxy "github.com/LostAttractor/quic-go/integrationtests/tools/proxy"
+	"github.com/LostAttractor/quic-go/testutils/events"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -6,9 +6,9 @@ package testutils
 import (
 	"fmt"
 
-	"github.com/daeuniverse/quic-go/internal/handshake"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/internal/handshake"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/wire"
 )
 
 // writePacket returns a new raw packet with the specified header and payload

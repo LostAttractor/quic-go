@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 	"github.com/quic-go/qpack"
 )
 

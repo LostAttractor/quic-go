@@ -3,8 +3,8 @@ package wire
 import (
 	"testing"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/qerr"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/qerr"
 
 	"github.com/stretchr/testify/require"
 )

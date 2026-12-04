@@ -7,10 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3/qlog"
-	"github.com/daeuniverse/quic-go/qlogwriter"
-	"github.com/daeuniverse/quic-go/testutils/events"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3/qlog"
+	"github.com/LostAttractor/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/testutils/events"
 
 	"github.com/stretchr/testify/require"
 )

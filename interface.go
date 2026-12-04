@@ -8,9 +8,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/handshake"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go/internal/handshake"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 )
 
 // The StreamID is the ID of a QUIC stream.

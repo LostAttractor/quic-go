@@ -4,8 +4,8 @@ import (
 	"encoding/hex"
 	"unicode/utf8"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/qlogwriter/jsontext"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/qlogwriter/jsontext"
 )
 
 // Frame represents an HTTP/3 frame.

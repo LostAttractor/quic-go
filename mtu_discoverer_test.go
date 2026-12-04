@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/qlog"
-	"github.com/daeuniverse/quic-go/testutils/events"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/qlog"
+	"github.com/LostAttractor/quic-go/testutils/events"
 
 	"github.com/stretchr/testify/require"
 )

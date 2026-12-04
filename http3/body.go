@@ -6,7 +6,7 @@ import (
 	"io"
 	"sync"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 )
 
 // Settingser allows waiting for and retrieving the peer's HTTP/3 settings.

@@ -5,7 +5,7 @@ import (
 	"iter"
 	"slices"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 const maxSkippedPackets = 4

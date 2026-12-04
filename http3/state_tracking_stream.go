@@ -7,7 +7,7 @@ import (
 	"os"
 	"sync"
 
-	"github.com/daeuniverse/quic-go"
+	"github.com/LostAttractor/quic-go"
 )
 
 const streamDatagramQueueLen = 32

@@ -3,7 +3,7 @@ package quic
 import (
 	"fmt"
 
-	"github.com/daeuniverse/quic-go/internal/qerr"
+	"github.com/LostAttractor/quic-go/internal/qerr"
 )
 
 type (

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/daeuniverse/quic-go/internal/wire"
-	"github.com/daeuniverse/quic-go/quicvarint"
+	"github.com/LostAttractor/quic-go/internal/wire"
+	"github.com/LostAttractor/quic-go/quicvarint"
 )
 
 const sessionTicketRevision = 5

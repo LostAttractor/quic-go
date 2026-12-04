@@ -3,7 +3,7 @@ package quic
 import (
 	"sync"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 type packetBuffer struct {

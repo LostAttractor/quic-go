@@ -3,9 +3,9 @@ package congestion
 import (
 	"time"
 
-	"github.com/daeuniverse/quic-go/congestion"
-	"github.com/daeuniverse/quic-go/internal/monotime"
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/congestion"
+	"github.com/LostAttractor/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 // A SendAlgorithm performs congestion control

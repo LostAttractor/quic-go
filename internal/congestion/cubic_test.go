@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 	"github.com/stretchr/testify/require"
 )
 

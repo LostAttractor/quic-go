@@ -23,7 +23,7 @@ SOFTWARE.
 
 package quic
 
-import "github.com/daeuniverse/quic-go/internal/protocol"
+import "github.com/LostAttractor/quic-go/internal/protocol"
 
 // frameSorterGaps stores disjoint missing byte intervals in an AVL tree.
 // Shrinking an interval preserves its order, so it doesn't need reinsertion.

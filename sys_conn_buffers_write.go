@@ -9,7 +9,7 @@ import (
 	"net"
 	"syscall"
 
-	"github.com/daeuniverse/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/utils"
 )
 
 func setSendBuffer(c net.PacketConn) error {

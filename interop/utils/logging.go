@@ -9,9 +9,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/internal/utils"
-	"github.com/daeuniverse/quic-go/qlogwriter"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/qlogwriter"
 )
 
 // GetSSLKeyLog creates a file for the TLS key log

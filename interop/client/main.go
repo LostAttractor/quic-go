@@ -14,13 +14,13 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3"
-	"github.com/daeuniverse/quic-go/internal/handshake"
-	"github.com/daeuniverse/quic-go/internal/protocol"
-	"github.com/daeuniverse/quic-go/internal/qtls"
-	"github.com/daeuniverse/quic-go/interop/http09"
-	"github.com/daeuniverse/quic-go/interop/utils"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3"
+	"github.com/LostAttractor/quic-go/internal/handshake"
+	"github.com/LostAttractor/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/qtls"
+	"github.com/LostAttractor/quic-go/interop/http09"
+	"github.com/LostAttractor/quic-go/interop/utils"
 )
 
 var errUnsupported = errors.New("unsupported test case")

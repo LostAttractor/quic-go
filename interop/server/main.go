@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/daeuniverse/quic-go"
-	"github.com/daeuniverse/quic-go/http3"
-	"github.com/daeuniverse/quic-go/internal/qtls"
-	"github.com/daeuniverse/quic-go/interop/http09"
-	"github.com/daeuniverse/quic-go/interop/utils"
+	"github.com/LostAttractor/quic-go"
+	"github.com/LostAttractor/quic-go/http3"
+	"github.com/LostAttractor/quic-go/internal/qtls"
+	"github.com/LostAttractor/quic-go/interop/http09"
+	"github.com/LostAttractor/quic-go/interop/utils"
 )
 
 func main() {

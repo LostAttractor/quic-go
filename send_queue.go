@@ -3,7 +3,7 @@ package quic
 import (
 	"net"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 type sender interface {

@@ -4,7 +4,7 @@ import (
 	"net"
 	"testing"
 
-	"github.com/daeuniverse/quic-go/internal/utils"
+	"github.com/LostAttractor/quic-go/internal/utils"
 
 	"github.com/stretchr/testify/require"
 )

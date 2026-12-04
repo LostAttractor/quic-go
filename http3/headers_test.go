@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daeuniverse/quic-go/http3/qlog"
-	"github.com/daeuniverse/quic-go/testutils/events"
+	"github.com/LostAttractor/quic-go/http3/qlog"
+	"github.com/LostAttractor/quic-go/testutils/events"
 	ossfuzzseeds "github.com/quic-go/go-ossfuzz-seeds"
 	"github.com/quic-go/qpack"
 
@@ -80,7 +80,7 @@ func TestRequestHeaderParsing(t *testing.T) {
 	}{
 		{name: "regular path", path: "/foo", scheme: "https"},
 		{name: "http scheme", path: "/foo", scheme: "http"},
-		// see https://github.com/daeuniverse/quic-go/pull/1898
+		// see https://github.com/LostAttractor/quic-go/pull/1898
 		{name: "path starting with //", path: "//foo", scheme: "https"},
 		{name: "upper-case scheme", path: "/foo", scheme: "HTTPS"},
 	} {

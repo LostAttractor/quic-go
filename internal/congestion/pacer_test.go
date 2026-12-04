@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/monotime"
 
 	"github.com/stretchr/testify/require"
 )

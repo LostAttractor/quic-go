@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 // make it possible to mock connection ID for initial generation in the tests

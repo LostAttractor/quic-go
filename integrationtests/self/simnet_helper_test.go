@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daeuniverse/quic-go/testutils/simnet"
+	"github.com/LostAttractor/quic-go/testutils/simnet"
 
 	"github.com/stretchr/testify/require"
 )

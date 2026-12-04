@@ -1,7 +1,7 @@
 package congestion
 
 import (
-	"github.com/daeuniverse/quic-go/internal/monotime"
+	"github.com/LostAttractor/quic-go/internal/monotime"
 )
 
 // A Clock returns the current time

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"io"
 
-	"github.com/daeuniverse/quic-go/quicvarint"
+	"github.com/LostAttractor/quic-go/quicvarint"
 )
 
 // CapsuleType is the type of the capsule

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"testing/synctest"
 
-	"github.com/daeuniverse/quic-go/http3"
+	"github.com/LostAttractor/quic-go/http3"
 
 	"github.com/stretchr/testify/require"
 )

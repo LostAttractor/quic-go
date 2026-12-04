@@ -3,7 +3,7 @@ package quic
 import (
 	"errors"
 
-	"github.com/daeuniverse/quic-go/internal/protocol"
+	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
 // byteInterval is an interval from one ByteCount to the other
