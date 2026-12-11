@@ -29,7 +29,7 @@ func BenchmarkFrameSorter(b *testing.B) {
 		b.Run(fmt.Sprintf("in_order_with_%d_holes", holes), func(b *testing.B) {
 			s := newFrameSorter()
 			for i := range holes {
-				if err := s.Push(data[:10], protocol.ByteCount(1<<50+i*100), nil); err != nil {
+				if err := s.Push(data[:10], 1<<50+protocol.ByteCount(i)*100, nil); err != nil {
 					b.Fatal(err)
 				}
 			}
