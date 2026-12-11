@@ -134,7 +134,8 @@ func TestExternalControllerInterleavedPacketSpaces(t *testing.T) {
 }
 
 func TestExternalControllerSpuriousACKReportsNewLoss(t *testing.T) {
-	h := NewSentPacketHandler(0, 1200, utils.NewRTTStats(), &utils.ConnectionStats{}, true, false,
+	stats := &utils.ConnectionStats{}
+	h := NewSentPacketHandler(0, 1200, utils.NewRTTStats(), stats, true, false,
 		nil, protocol.PerspectiveServer, nil, utils.DefaultLogger).(*sentPacketHandler)
 	r := &sampleRecorder{samples: make(map[congestion.PacketNumber]congestion.ByteCount)}
 	h.SetCongestionControl(r)
@@ -160,6 +161,9 @@ func TestExternalControllerSpuriousACKReportsNewLoss(t *testing.T) {
 	if h.bytesInFlight != 0 || r.flight != 0 || len(r.samples) != 0 || len(r.lost) != 2 {
 		t.Fatalf("spurious ACK lost congestion notifications: transport=%d controller=%d samples=%v lost=%v",
 			h.bytesInFlight, r.flight, r.samples, r.lost)
+	}
+	if packets, bytes := stats.PacketsLost.Load(), stats.BytesLost.Load(); packets != 2 || bytes != 2400 {
+		t.Fatalf("loss counters still include the spurious loss: %d packets / %d bytes", packets, bytes)
 	}
 }
 
@@ -188,7 +192,7 @@ func TestExternalControllerSendState(t *testing.T) {
 	if r.priorInFlight != 3600 {
 		t.Fatal("ACK-only packet subtracted from flight")
 	}
-	h := &sentPacketHandler{congestion: a}
+	h := &sentPacketHandler{externalCongestion: a}
 	h.OnApplicationLimited()
 	if r.appLimited != 1 {
 		t.Fatal("application-limited notification not forwarded")
@@ -201,7 +205,7 @@ func TestExternalControllerRetiresDiscardedPackets(t *testing.T) {
 			h := NewSentPacketHandler(0, 1200, utils.NewRTTStats(), &utils.ConnectionStats{}, true, false,
 				nil, protocol.PerspectiveServer, nil, utils.DefaultLogger).(*sentPacketHandler)
 			r := &sendStateRecorder{}
-			h.congestion = &ccAdapter{CC: r}
+			h.externalCongestion = &ccAdapter{CC: r}
 			level := protocol.Encryption1RTT
 			switch reason {
 			case "initial_keys", "retry":
@@ -245,8 +249,8 @@ func TestExternalControllerRetiresDiscardedPackets(t *testing.T) {
 func TestExternalControllerIdentifiesLostMTUProbe(t *testing.T) {
 	h := NewSentPacketHandler(0, 1200, utils.NewRTTStats(), &utils.ConnectionStats{}, true, false,
 		nil, protocol.PerspectiveServer, nil, utils.DefaultLogger).(*sentPacketHandler)
-	recorder := &congestionEventRecorder{SendAlgorithmWithDebugInfos: h.getCongestionControl()}
-	h.congestion = recorder
+	recorder := &congestionEventRecorder{}
+	h.SetCongestionControl(recorder)
 	now := monotime.Now()
 	var last protocol.PacketNumber
 	for i := range 4 {

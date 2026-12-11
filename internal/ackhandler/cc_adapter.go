@@ -4,16 +4,19 @@ import (
 	"time"
 
 	"github.com/LostAttractor/quic-go/congestion"
-	cgInternal "github.com/LostAttractor/quic-go/internal/congestion"
 	"github.com/LostAttractor/quic-go/internal/monotime"
 	"github.com/LostAttractor/quic-go/internal/protocol"
 	"github.com/LostAttractor/quic-go/internal/utils"
 )
 
-var (
-	_ cgInternal.SendAlgorithmEx             = &ccAdapter{}
-	_ cgInternal.SendAlgorithmWithDebugInfos = &ccAdapter{}
-)
+// congestionControl is the shared part of the built-in and external controllers.
+type congestionControl interface {
+	HasPacingBudget(monotime.Time) bool
+	CanSend(protocol.ByteCount) bool
+	GetCongestionWindow() protocol.ByteCount
+	MaybeExitSlowStart()
+	SetMaxDatagramSize(protocol.ByteCount)
+}
 
 type ccAdapter struct {
 	CC congestion.CongestionControl
@@ -30,14 +33,11 @@ func (a *ccAdapter) sentPacket(t monotime.Time, flight protocol.ByteCount, p *pa
 
 // Old-controller packets still contribute to transport flight accounting, but
 // have no sample in the current controller. Never alias them to a new sample.
-func (p *packet) congestionID(cc cgInternal.SendAlgorithmWithDebugInfos, wireNumber protocol.PacketNumber) protocol.PacketNumber {
-	if adapter, ok := cc.(*ccAdapter); ok {
-		if p.congestionController != adapter {
-			return protocol.InvalidPacketNumber
-		}
-		return p.congestionNumber
+func (p *packet) congestionID(adapter *ccAdapter) protocol.PacketNumber {
+	if p.congestionController != adapter {
+		return protocol.InvalidPacketNumber
 	}
-	return wireNumber
+	return p.congestionNumber
 }
 
 func (a *ccAdapter) TimeUntilSend(bytesInFlight protocol.ByteCount) monotime.Time {
@@ -77,22 +77,8 @@ func (a *ccAdapter) OnCongestionEventEx(priorInFlight protocol.ByteCount, eventT
 	a.CC.OnCongestionEventEx(congestion.ByteCount(priorInFlight), eventTime, ackedPackets, lostPackets)
 }
 
-// The external interface has no spurious-loss rollback callback.
-func (a *ccAdapter) OnSpuriousLoss(protocol.PacketNumber) {}
-
-// quic-go never calls OnRetransmissionTimeout, so the external interface omits it.
-func (a *ccAdapter) OnRetransmissionTimeout(bool) {}
-
 func (a *ccAdapter) SetMaxDatagramSize(size protocol.ByteCount) {
 	a.CC.SetMaxDatagramSize(congestion.ByteCount(size))
-}
-
-func (a *ccAdapter) InSlowStart() bool {
-	return a.CC.InSlowStart()
-}
-
-func (a *ccAdapter) InRecovery() bool {
-	return a.CC.InRecovery()
 }
 
 func (a *ccAdapter) GetCongestionWindow() protocol.ByteCount {

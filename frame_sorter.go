@@ -6,6 +6,9 @@ import (
 	"github.com/LostAttractor/quic-go/internal/protocol"
 )
 
+// maxStreamFrameSorterGaps bounds the number of gaps in received stream data.
+const maxStreamFrameSorterGaps = 4096
+
 // byteInterval is an interval from one ByteCount to the other
 type byteInterval struct {
 	Start protocol.ByteCount
@@ -55,7 +58,7 @@ func (s *frameSorter) push(data []byte, offset protocol.ByteCount, doneCb func()
 	// overlap search or queued-frame replacement is needed, even before the
 	// reader catches up.
 	if gap := s.gaps.head; gap != nil && start == gap.interval.Start && end < gap.interval.End &&
-		s.gaps.len <= protocol.MaxStreamFrameSorterGaps {
+		s.gaps.len <= maxStreamFrameSorterGaps {
 		gap.interval.Start = end
 		s.queue[start] = frameSorterEntry{Data: data, DoneCb: doneCb}
 		return nil
@@ -175,7 +178,7 @@ func (s *frameSorter) push(data []byte, offset protocol.ByteCount, doneCb func()
 		}
 	}
 
-	if s.gaps.len > protocol.MaxStreamFrameSorterGaps {
+	if s.gaps.len > maxStreamFrameSorterGaps {
 		return errors.New("too many gaps in received data")
 	}
 
@@ -211,6 +214,11 @@ func (s *frameSorter) Pop() (protocol.ByteCount, []byte, func()) {
 }
 
 var errTooLittleData = errors.New("too little data")
+
+// ReadPos returns the offset of the next byte that will be popped.
+func (s *frameSorter) ReadPos() protocol.ByteCount {
+	return s.readPos
+}
 
 // Peek returns the next consecutive data without removing it from the sorter.
 // If there isn't enough consecutive data available, errTooLittleData is returned.

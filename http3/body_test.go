@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"io"
+	"net/http"
 	"testing"
 	"time"
 
@@ -23,14 +24,37 @@ func TestResponseBodyReading(t *testing.T) {
 	str.EXPECT().Read(gomock.Any()).DoAndReturn(buf.Read).AnyTimes()
 	reqDone := make(chan struct{})
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		-1,
+		nil,
 		reqDone,
 	)
 
 	data, err := io.ReadAll(rb)
 	require.NoError(t, err)
 	require.Equal(t, []byte("foobar"), data)
+}
+
+func TestResponseBodyUnreadTrailers(t *testing.T) {
+	mockCtrl := gomock.NewController(t)
+	var buf bytes.Buffer
+	buf.Write(getDataFrame([]byte("foo")))
+	buf.Write((&headersFrame{Length: 3}).Append(nil))
+	buf.Write([]byte("bar"))
+	str := NewMockDatagramStream(mockCtrl)
+	str.EXPECT().StreamID().Return(quic.StreamID(42)).AnyTimes()
+	str.EXPECT().Read(gomock.Any()).DoAndReturn(buf.Read).AnyTimes()
+	// the trailers are rejected without being read, e.g. because they're too large
+	rb := newResponseBody(
+		newStream(str, newRawConn(nil, false, 2, nil, nil, nil, nil), nil, nil),
+		3,
+		nil,
+		make(chan struct{}),
+	)
+
+	data, err := io.ReadAll(rb)
+	require.ErrorIs(t, err, errHeadersFrameTooLarge)
+	require.Equal(t, []byte("foo"), data)
 }
 
 func TestResponseBodyReadError(t *testing.T) {
@@ -40,8 +64,9 @@ func TestResponseBodyReadError(t *testing.T) {
 	str.EXPECT().Read(gomock.Any()).Return(0, assert.AnError).Times(2)
 	reqDone := make(chan struct{})
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		-1,
+		nil,
 		reqDone,
 	)
 
@@ -64,8 +89,9 @@ func TestResponseBodyClose(t *testing.T) {
 	str.EXPECT().CancelRead(quic.StreamErrorCode(ErrCodeRequestCanceled)).Times(2)
 	reqDone := make(chan struct{})
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		-1,
+		nil,
 		reqDone,
 	)
 	require.NoError(t, rb.Close())
@@ -86,8 +112,9 @@ func TestResponseBodyConcurrentClose(t *testing.T) {
 	str.EXPECT().CancelRead(quic.StreamErrorCode(ErrCodeRequestCanceled)).MaxTimes(3)
 	reqDone := make(chan struct{})
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		-1,
+		nil,
 		reqDone,
 	)
 
@@ -110,8 +137,9 @@ func TestResponseBodyShortContent(t *testing.T) {
 	str.EXPECT().StreamID().Return(quic.StreamID(42)).AnyTimes()
 	str.EXPECT().Read(gomock.Any()).DoAndReturn(buf.Read).AnyTimes()
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		6,
+		nil,
 		make(chan struct{}),
 	)
 	data, err := io.ReadAll(rb)
@@ -149,8 +177,9 @@ func testResponseBodyLengthLimiting(t *testing.T, alongFrameBoundary bool) {
 	str.EXPECT().CancelWrite(quic.StreamErrorCode(ErrCodeMessageError))
 	str.EXPECT().Read(gomock.Any()).DoAndReturn(buf.Read).AnyTimes()
 	rb := newResponseBody(
-		newStream(str, nil, nil, func(io.Reader, *headersFrame) error { return nil }, nil),
+		newStream(str, nil, nil, nil),
 		l,
+		nil,
 		make(chan struct{}),
 	)
 	data, err := io.ReadAll(rb)
@@ -168,7 +197,7 @@ func TestRequestBodyTryReadEOFEndsReceiveSide(t *testing.T) {
 	client, server := newStreamPair(t)
 	var clearer mockStreamClearer
 	str := newStateTrackingStream(client, &clearer, func([]byte) error { return nil })
-	body := newRequestBody(newStream(str, nil, nil, nil, nil), -1, context.Background(), nil, nil)
+	body := newRequestBody(newStream(str, nil, nil, nil), -1, nil, context.Background(), nil, nil)
 	require.NoError(t, server.Close())
 	deadline := time.Now().Add(time.Second)
 	for {
@@ -183,4 +212,38 @@ func TestRequestBodyTryReadEOFEndsReceiveSide(t *testing.T) {
 	checkDatagramReceiveError(t, str, io.EOF)
 	require.NoError(t, str.Close())
 	require.NotNil(t, clearer.cleared)
+}
+
+func TestRequestBodyTryReadEOFPublishesTrailers(t *testing.T) {
+	var encoded bytes.Buffer
+	wantTrailer := http.Header{"X-Checksum": {"verified"}}
+	written, err := writeTrailers(&encoded, wantTrailer, 0, nil)
+	require.NoError(t, err)
+	require.True(t, written)
+
+	str := NewMockDatagramStream(gomock.NewController(t))
+	str.EXPECT().StreamID().Return(quic.StreamID(0)).AnyTimes()
+	str.EXPECT().Read(gomock.Any()).DoAndReturn(encoded.Read).AnyTimes()
+	gomock.InOrder(
+		str.EXPECT().tryReadEOF().Return(false, nil),
+		str.EXPECT().tryReadEOF().Return(true, nil),
+	)
+	conn := newRawConn(nil, false, 1024, nil, nil, nil, nil)
+	var trailer http.Header
+	body := newRequestBody(newStream(str, conn, nil, nil), 0, &trailer, context.Background(), nil, nil)
+
+	ended, err := body.TryReadEOF()
+	require.NoError(t, err)
+	require.False(t, ended)
+	require.Empty(t, trailer)
+
+	n, err := body.Read(make([]byte, 1))
+	require.NoError(t, err)
+	require.Zero(t, n)
+	require.Empty(t, trailer)
+
+	ended, err = body.TryReadEOF()
+	require.NoError(t, err)
+	require.True(t, ended)
+	require.Equal(t, wantTrailer, trailer)
 }
