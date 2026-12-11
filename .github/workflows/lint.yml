@@ -1,6 +1,6 @@
 on:
   push:
-    branches: [ master, "release-*" ]
+    branches: [ master, kaguya, "release-*" ]
   pull_request:
 
 permissions: read-all

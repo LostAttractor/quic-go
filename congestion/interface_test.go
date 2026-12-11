@@ -8,8 +8,9 @@ import (
 // minimalController implements exactly the methods quic-go calls.
 type minimalController struct{}
 
-func (minimalController) SetRTTStatsProvider(RTTStatsProvider)                             {}
-func (minimalController) TimeUntilSend(ByteCount) time.Time                                { return time.Time{} }
+func (minimalController) SetRTTStatsProvider(RTTStatsProvider) {}
+func (minimalController) TimeUntilSend(ByteCount) time.Time    { return time.Time{} }
+
 func (minimalController) HasPacingBudget(time.Time) bool                                   { return true }
 func (minimalController) OnPacketSent(time.Time, ByteCount, PacketNumber, ByteCount, bool) {}
 func (minimalController) CanSend(ByteCount) bool                                           { return true }

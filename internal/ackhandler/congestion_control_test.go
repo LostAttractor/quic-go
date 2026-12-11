@@ -100,8 +100,10 @@ func (c *windowController) GetCongestionWindow() congestion.ByteCount { return c
 func (c *windowController) MaybeExitSlowStart()                       {}
 func (c *windowController) OnPacketAcked(congestion.PacketNumber, congestion.ByteCount, congestion.ByteCount, time.Time) {
 }
+
 func (c *windowController) OnCongestionEvent(congestion.PacketNumber, congestion.ByteCount, congestion.ByteCount) {
 }
+
 func (c *windowController) OnCongestionEventEx(congestion.ByteCount, time.Time, []congestion.AckedPacketInfo, []congestion.LostPacketInfo) {
 	c.cwnd /= 2
 }

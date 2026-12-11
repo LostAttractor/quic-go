@@ -123,7 +123,7 @@ func (s *stateTrackingStream) Read(b []byte) (int, error) {
 
 // tryReadEOF ends the receive side on a confirmed end or an error, like Read.
 func (s *stateTrackingStream) tryReadEOF() (bool, error) {
-	ended, err := s.Stream.TryReadEOF()
+	ended, err := s.TryReadEOF()
 	if ended {
 		s.closeReceive(io.EOF)
 	} else if err != nil {
